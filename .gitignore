@@ -1,0 +1,14 @@
+# Secretos / entorno
+.env
+*.env
+config_secrets.py
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
