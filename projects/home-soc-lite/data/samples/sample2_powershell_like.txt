@@ -1,0 +1,1 @@
+Invoke-WebRequest http://cdn-update.example/update.bin -OutFile update.bin

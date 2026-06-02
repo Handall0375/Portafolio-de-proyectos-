@@ -1,0 +1,12 @@
+192.0.2.45
+198.51.100.23
+203.0.113.77
+192.0.2.99
+bad-domain.example
+login-security.example
+cdn-update.example
+http://bad-domain.example/login
+https://login-security.example/verify
+http://cdn-update.example/update.bin
+882026d5820b9f484a498db02faa15da2b5eeb09c5368ed5e7be50c55299d35b
+c451b5c26d444e715e57e79227f2df4bfb4667a383ac69c2d0720d38c577acf1

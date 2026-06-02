@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scapy Dashboard</title>
+    <!-- Flask cargará automáticamente el JS -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+    </style>
+</head>
+<body>
+    <h1>📡 Tráfico ICMP capturado</h1>
+    <input type="file" id="fileInput" accept=".txt,.json">
+    <button onclick="loadFile()">Cargar Archivo</button>
+    <button onclick="volverATrafico()">Volver a tráfico real</button>
+    <table id="trafficTable">
+        <thead>
+            <tr>
+                <th>Origen</th>
+                <th>Destino</th>
+                <th>Tipo</th>
+            </tr>
+        </thead>
+        <!-- IMPORTANTE -->
+        <tbody id="tabla-paquetes">
+        </tbody>
+    </table>
+</body>
+</html>

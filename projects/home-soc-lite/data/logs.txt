@@ -1,0 +1,46 @@
+2026-02-19 16:00:00 web-access src_ip=172.16.0.5 method=GET path="/.env" status=200 ua="curl/8.1.0"
+2026-02-19 16:00:37 web-access src_ip=10.0.0.15 method=GET path="/.env" status=301 ua="curl/8.1.0"
+2026-02-19 16:01:14 web-access src_ip=172.16.0.5 method=GET path="/.env" status=200 ua="curl/8.1.0"
+2026-02-19 16:01:51 web-access src_ip=10.0.0.15 method=GET path="/api/v1/auth" status=404 ua="python-requests/2.31.0"
+2026-02-19 16:02:28 web-access src_ip=192.168.1.10 method=GET path="/wp-admin" status=301 ua="curl/8.1.0"
+2026-02-19 16:03:05 web-access src_ip=192.168.1.10 method=GET path="/.env" status=200 ua="python-requests/2.31.0"
+2026-02-19 16:03:42 web-access src_ip=192.168.1.10 method=GET path="/.env" status=200 ua="python-requests/2.31.0"
+2026-02-19 16:04:19 web-access src_ip=172.16.0.5 method=GET path="/health" status=200 ua="curl/8.1.0"
+2026-02-19 16:04:56 web-access src_ip=8.8.8.8 method=GET path="/login" status=200 ua="python-requests/2.31.0"
+2026-02-19 16:05:33 web-access src_ip=10.0.0.15 method=GET path="/wp-admin" status=200 ua="Go-http-client/1.1"
+2026-02-19 16:06:10 web-access src_ip=172.16.0.5 method=GET path="/wp-admin" status=200 ua="python-requests/2.31.0"
+2026-02-19 16:06:47 web-access src_ip=8.8.8.8 method=GET path="/wp-admin" status=200 ua="python-requests/2.31.0"
+2026-02-19 16:07:24 auth-fail user="student1" src_ip=192.0.2.45 reason="invalid_password"
+2026-02-19 16:08:01 auth-fail user="student1" src_ip=198.51.100.23 reason="invalid_password"
+2026-02-19 16:09:15 dns-query client_ip=192.168.1.10 query="bad-domain.example" type=A response="192.0.2.99"
+2026-02-19 16:09:52 proxy url="http://bad-domain.example/login" client_ip=192.168.1.10 action=allowed category="newly-registered"
+2026-02-19 16:10:29 proxy url="https://login-security.example/verify" client_ip=10.0.0.15 action=allowed category="phishing"
+2026-02-19 16:11:06 edr-file event=hash_calculated host="LAPTOP-01" file="samples/sample2_powershell_like.txt" sha256=882026d5820b9f484a498db02faa15da2b5eeb09c5368ed5e7be50c55299d35b
+2026-02-19 16:11:43 edr-file event=hash_calculated host="LAPTOP-01" file="samples/sample4_random.bin" sha256=c451b5c26d444e715e57e79227f2df4bfb4667a383ac69c2d0720d38c577acf1
+2026-02-19 16:12:20 net-icmp type=echo_request src_ip=198.51.100.23 dst_ip=192.168.1.1
+2026-02-19 16:12:57 net-tcp connection_attempt src_ip=203.0.113.77 dst_ip=192.168.1.10 dst_port=22 result=blocked
+MALFORMED LINE WITHOUT EXPECTED FIELDS
+2026-02-19 16:14:11 web-access src_ip=192.0.2.45 method=GET path="/admin" status=403 ua="curl/8.1.0" extra="   "
+
+# DATOS AGREGADOS DESDE ARCHIVO EXTERNO
+
+2026-05-14 14:22:01 INFO User login from 192.168.1.15
+2026-05-14 14:23:44 WARN Connection attempt to http://malicious-domain.ru/panel
+2026-05-14 14:24:11 INFO Downloaded file hash: e3b0c44298fc1c149afbf4c8996fb924
+2026-05-14 14:25:32 ALERT PowerShell command detected:
+powershell -EncodedCommand SQBmACgAJABlAG4AdgA6AHUAcwBlAHIAKQA=
+2026-05-14 14:26:00 INFO URL visited: https://secure-login.xyz/auth
+2026-05-14 14:27:50 INFO Process started: cmd.exe /c suspicious.bat
+2026-05-14 14:28:40 INFO External IP connection detected: 8.8.8.8
+
+
+# DATOS AGREGADOS DESDE ARCHIVO EXTERNO
+
+2026-05-14 14:22:01 INFO User login from 192.168.1.15
+2026-05-14 14:23:44 WARN Connection attempt to http://malicious-domain.ru/panel
+2026-05-14 14:24:11 INFO Downloaded file hash: e3b0c44298fc1c149afbf4c8996fb924
+2026-05-14 14:25:32 ALERT PowerShell command detected:
+powershell -EncodedCommand SQBmACgAJABlAG4AdgA6AHUAcwBlAHIAKQA=
+2026-05-14 14:26:00 INFO URL visited: https://secure-login.xyz/auth
+2026-05-14 14:27:50 INFO Process started: cmd.exe /c suspicious.bat
+2026-05-14 14:28:40 INFO External IP connection detected: 8.8.8.8

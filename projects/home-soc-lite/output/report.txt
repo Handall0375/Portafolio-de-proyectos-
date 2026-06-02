@@ -1,0 +1,80 @@
+REPORTE FINAL - HOME SOC LITE
+==================================================
+
+ARCHIVO ANALIZADO
+--------------------------------------------------
+data/logs.txt
+
+1. HALLAZGOS IOC
+--------------------------------------------------
+Tipo: ips | Valor: 10.0.0.15 | Clasificación: NO EN LISTA IOC
+Tipo: ips | Valor: 172.16.0.5 | Clasificación: NO EN LISTA IOC
+Tipo: ips | Valor: 192.0.2.45 | Clasificación: MALICIOSO
+Tipo: ips | Valor: 192.0.2.99 | Clasificación: MALICIOSO
+Tipo: ips | Valor: 192.168.1.1 | Clasificación: NO EN LISTA IOC
+Tipo: ips | Valor: 192.168.1.10 | Clasificación: NO EN LISTA IOC
+Tipo: ips | Valor: 192.168.1.15 | Clasificación: NO EN LISTA IOC
+Tipo: ips | Valor: 198.51.100.23 | Clasificación: MALICIOSO
+Tipo: ips | Valor: 203.0.113.77 | Clasificación: MALICIOSO
+Tipo: ips | Valor: 8.8.8.8 | Clasificación: NO EN LISTA IOC
+Tipo: urls | Valor: http://bad-domain.example/login | Clasificación: MALICIOSO
+Tipo: urls | Valor: http://malicious-domain.ru/panel | Clasificación: NO EN LISTA IOC
+Tipo: urls | Valor: https://login-security.example/verify | Clasificación: MALICIOSO
+Tipo: urls | Valor: https://secure-login.xyz/auth | Clasificación: NO EN LISTA IOC
+Tipo: hashes | Valor: 882026d5820b9f484a498db02faa15da2b5eeb09c5368ed5e7be50c55299d35b | Clasificación: MALICIOSO
+Tipo: hashes | Valor: c451b5c26d444e715e57e79227f2df4bfb4667a383ac69c2d0720d38c577acf1 | Clasificación: MALICIOSO
+Tipo: dominios | Valor: bad-domain.example | Clasificación: MALICIOSO
+Tipo: dominios | Valor: cmd.exe | Clasificación: NO EN LISTA IOC
+Tipo: dominios | Valor: login-security.example | Clasificación: MALICIOSO
+Tipo: dominios | Valor: malicious-domain.ru | Clasificación: NO EN LISTA IOC
+Tipo: dominios | Valor: secure-login.xyz | Clasificación: NO EN LISTA IOC
+Tipo: dominios | Valor: suspicious.bat | Clasificación: NO EN LISTA IOC
+
+2. THREAT INTELLIGENCE
+--------------------------------------------------
+IP: 10.0.0.15 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 172.16.0.5 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 192.0.2.45 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 192.0.2.99 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 192.168.1.1 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 192.168.1.10 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 192.168.1.15 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 198.51.100.23 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 203.0.113.77 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+IP: 8.8.8.8 | Malicious: 0 | Suspicious: 0 | Riesgo: LOW | Estado: OK
+
+3. ESCANEO TIPO YARA
+--------------------------------------------------
+Archivo: sample1_readme.txt
+Estado: SIN COINCIDENCIAS
+  - No se detectaron coincidencias.
+
+Archivo: sample2_powershell_like.txt
+Estado: MATCH
+  - Regla: Suspicious_PowerShell_Command
+    Severidad: HIGH
+    Descripción: Detecta comandos sospechosos tipo PowerShell
+    Keywords detectadas: Invoke-WebRequest
+  - Regla: Suspicious_URL_Or_Domain
+    Severidad: MEDIUM
+    Descripción: Detecta URLs o dominios sospechosos
+    Keywords detectadas: http://
+
+Archivo: sample3_config.ini
+Estado: MATCH
+  - Regla: Suspicious_URL_Or_Domain
+    Severidad: MEDIUM
+    Descripción: Detecta URLs o dominios sospechosos
+    Keywords detectadas: http://
+
+Archivo: sample4_random.bin
+Estado: SIN COINCIDENCIAS
+  - No se detectaron coincidencias.
+
+Archivo: sample5_email.eml
+Estado: MATCH
+  - Regla: Suspicious_URL_Or_Domain
+    Severidad: MEDIUM
+    Descripción: Detecta URLs o dominios sospechosos
+    Keywords detectadas: https://
+

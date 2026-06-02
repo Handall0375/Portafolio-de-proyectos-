@@ -1,0 +1,249 @@
+{
+    "archivo_analizado": "data/logs.txt",
+    "hallazgos_ioc": [
+        {
+            "tipo": "ips",
+            "valor": "10.0.0.15",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "ips",
+            "valor": "172.16.0.5",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "ips",
+            "valor": "192.0.2.45",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "ips",
+            "valor": "192.0.2.99",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "ips",
+            "valor": "192.168.1.1",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "ips",
+            "valor": "192.168.1.10",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "ips",
+            "valor": "192.168.1.15",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "ips",
+            "valor": "198.51.100.23",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "ips",
+            "valor": "203.0.113.77",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "ips",
+            "valor": "8.8.8.8",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "urls",
+            "valor": "http://bad-domain.example/login",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "urls",
+            "valor": "http://malicious-domain.ru/panel",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "urls",
+            "valor": "https://login-security.example/verify",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "urls",
+            "valor": "https://secure-login.xyz/auth",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "hashes",
+            "valor": "882026d5820b9f484a498db02faa15da2b5eeb09c5368ed5e7be50c55299d35b",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "hashes",
+            "valor": "c451b5c26d444e715e57e79227f2df4bfb4667a383ac69c2d0720d38c577acf1",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "dominios",
+            "valor": "bad-domain.example",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "dominios",
+            "valor": "cmd.exe",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "dominios",
+            "valor": "login-security.example",
+            "clasificacion": "MALICIOSO"
+        },
+        {
+            "tipo": "dominios",
+            "valor": "malicious-domain.ru",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "dominios",
+            "valor": "secure-login.xyz",
+            "clasificacion": "NO EN LISTA IOC"
+        },
+        {
+            "tipo": "dominios",
+            "valor": "suspicious.bat",
+            "clasificacion": "NO EN LISTA IOC"
+        }
+    ],
+    "threat_intelligence": [
+        {
+            "ip": "10.0.0.15",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "172.16.0.5",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "192.0.2.45",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "192.0.2.99",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "192.168.1.1",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "192.168.1.10",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "192.168.1.15",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "198.51.100.23",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "203.0.113.77",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        },
+        {
+            "ip": "8.8.8.8",
+            "malicious": 0,
+            "suspicious": 0,
+            "riesgo": "LOW",
+            "estado": "OK"
+        }
+    ],
+    "escaneo_yara": [
+        {
+            "archivo": "sample1_readme.txt",
+            "coincidencias": [],
+            "estado": "SIN COINCIDENCIAS"
+        },
+        {
+            "archivo": "sample2_powershell_like.txt",
+            "coincidencias": [
+                {
+                    "regla": "Suspicious_PowerShell_Command",
+                    "severity": "HIGH",
+                    "description": "Detecta comandos sospechosos tipo PowerShell",
+                    "keywords_detectadas": [
+                        "Invoke-WebRequest"
+                    ]
+                },
+                {
+                    "regla": "Suspicious_URL_Or_Domain",
+                    "severity": "MEDIUM",
+                    "description": "Detecta URLs o dominios sospechosos",
+                    "keywords_detectadas": [
+                        "http://"
+                    ]
+                }
+            ],
+            "estado": "MATCH"
+        },
+        {
+            "archivo": "sample3_config.ini",
+            "coincidencias": [
+                {
+                    "regla": "Suspicious_URL_Or_Domain",
+                    "severity": "MEDIUM",
+                    "description": "Detecta URLs o dominios sospechosos",
+                    "keywords_detectadas": [
+                        "http://"
+                    ]
+                }
+            ],
+            "estado": "MATCH"
+        },
+        {
+            "archivo": "sample4_random.bin",
+            "coincidencias": [],
+            "estado": "SIN COINCIDENCIAS"
+        },
+        {
+            "archivo": "sample5_email.eml",
+            "coincidencias": [
+                {
+                    "regla": "Suspicious_URL_Or_Domain",
+                    "severity": "MEDIUM",
+                    "description": "Detecta URLs o dominios sospechosos",
+                    "keywords_detectadas": [
+                        "https://"
+                    ]
+                }
+            ],
+            "estado": "MATCH"
+        }
+    ]
+}

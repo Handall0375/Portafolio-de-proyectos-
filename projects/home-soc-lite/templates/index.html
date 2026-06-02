@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Home SOC Lite Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .toolbar {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .custom-file-button {
+            background: #334155;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .custom-file-button:hover {
+            background: #475569;
+        }
+
+        #fileName {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #22c55e;
+        }
+
+        .card p {
+            margin: 8px 0 0;
+            color: #cbd5e1;
+        }
+
+        .section {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #334155;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            color: #38bdf8;
+        }
+
+        .malicious {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        .safe {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .medium {
+            color: #facc15;
+            font-weight: bold;
+        }
+
+        canvas {
+            max-height: 300px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Home SOC Lite Dashboard</h1>
+    <p>Visualización de IOCs, Threat Intelligence y escaneo tipo YARA.</p>
+
+    <div class="toolbar">
+        <button onclick="runAnalysis()">Ejecutar análisis</button>
+        <button onclick="loadReport()">Actualizar dashboard</button>
+        <button onclick="clearDashboard()">Limpiar dashboard</button>
+
+        <input type="file" id="fileInput" style="display: none;" onchange="mostrarNombreArchivo()">
+
+        <label for="fileInput" class="custom-file-button">
+            Seleccionar archivo
+        </label>
+
+        <span id="fileName">Ningún archivo seleccionado</span>
+
+        <button onclick="uploadFile()">Subir archivo y analizar</button>
+
+        <a href="/download/json">
+            <button type="button">Descargar report.json</button>
+        </a>
+
+        <a href="/download/txt">
+            <button type="button">Descargar report.txt</button>
+        </a>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h2 id="totalIocs">0</h2>
+            <p>IOCs Detectados</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalMalicious">0</h2>
+            <p>Maliciosos</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalVT">0</h2>
+            <p>IPs Enriquecidas</p>
+        </div>
+
+        <div class="card">
+            <h2 id="totalYara">0</h2>
+            <p>Matches Tipo YARA</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Gráfico de Clasificación IOC</h2>
+        <canvas id="iocChart"></canvas>
+    </div>
+
+    <div class="section">
+        <h2>Hallazgos IOC</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Clasificación</th>
+                </tr>
+            </thead>
+            <tbody id="iocTable"></tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Threat Intelligence</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>IP</th>
+                    <th>Malicious</th>
+                    <th>Suspicious</th>
+                    <th>Riesgo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody id="vtTable"></tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Escaneo Tipo YARA</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Archivo</th>
+                    <th>Estado</th>
+                    <th>Coincidencias</th>
+                </tr>
+            </thead>
+            <tbody id="yaraTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let chart = null;
+
+function mostrarNombreArchivo() {
+    const input = document.getElementById("fileInput");
+    const fileName = document.getElementById("fileName");
+
+    if (input.files.length > 0) {
+        fileName.innerText = input.files[0].name;
+    } else {
+        fileName.innerText = "Ningún archivo seleccionado";
+    }
+}
+
+async function runAnalysis() {
+    const response = await fetch("/api/run");
+    const data = await response.json();
+
+    alert(data.mensaje);
+    loadReport();
+}
+
+async function loadReport() {
+    const response = await fetch("/api/report");
+    const data = await response.json();
+
+    if (data.error) {
+        return;
+    }
+
+    const hallazgos = data.hallazgos_ioc || [];
+    const threatIntel = data.threat_intelligence || [];
+    const yara = data.escaneo_yara || [];
+
+    document.getElementById("totalIocs").innerText = hallazgos.length;
+
+    const maliciosos = hallazgos.filter(h => h.clasificacion === "MALICIOSO").length;
+    document.getElementById("totalMalicious").innerText = maliciosos;
+
+    document.getElementById("totalVT").innerText = threatIntel.length;
+
+    const yaraMatches = yara.filter(y => y.estado === "MATCH").length;
+    document.getElementById("totalYara").innerText = yaraMatches;
+
+    cargarTablaIOC(hallazgos);
+    cargarTablaVT(threatIntel);
+    cargarTablaYara(yara);
+    cargarGraficoIOC(hallazgos);
+}
+
+function cargarTablaIOC(hallazgos) {
+    const tbody = document.getElementById("iocTable");
+    tbody.innerHTML = "";
+
+    hallazgos.forEach(h => {
+        const clase = h.clasificacion === "MALICIOSO" ? "malicious" : "safe";
+
+        tbody.innerHTML += `
+            <tr>
+                <td>${h.tipo}</td>
+                <td>${h.valor}</td>
+                <td class="${clase}">${h.clasificacion}</td>
+            </tr>
+        `;
+    });
+}
+
+function cargarTablaVT(items) {
+    const tbody = document.getElementById("vtTable");
+    tbody.innerHTML = "";
+
+    items.forEach(item => {
+        let clase = "safe";
+
+        if (item.riesgo === "HIGH") clase = "malicious";
+        else if (item.riesgo === "MEDIUM") clase = "medium";
+
+        tbody.innerHTML += `
+            <tr>
+                <td>${item.ip || "N/A"}</td>
+                <td>${item.malicious ?? "N/A"}</td>
+                <td>${item.suspicious ?? "N/A"}</td>
+                <td class="${clase}">${item.riesgo || "N/A"}</td>
+                <td>${item.estado || "N/A"}</td>
+            </tr>
+        `;
+    });
+}
+
+function cargarTablaYara(items) {
+    const tbody = document.getElementById("yaraTable");
+    tbody.innerHTML = "";
+
+    items.forEach(item => {
+        let coincidencias = "Sin coincidencias";
+
+        if (item.coincidencias && item.coincidencias.length > 0) {
+            coincidencias = item.coincidencias.map(c => {
+                return `${c.regla} (${c.severity})`;
+            }).join(", ");
+        }
+
+        const clase = item.estado === "MATCH" ? "malicious" : "safe";
+
+        tbody.innerHTML += `
+            <tr>
+                <td>${item.archivo}</td>
+                <td class="${clase}">${item.estado}</td>
+                <td>${coincidencias}</td>
+            </tr>
+        `;
+    });
+}
+
+function cargarGraficoIOC(hallazgos) {
+    const maliciosos = hallazgos.filter(h => h.clasificacion === "MALICIOSO").length;
+    const noLista = hallazgos.filter(h => h.clasificacion !== "MALICIOSO").length;
+
+    const ctx = document.getElementById("iocChart");
+
+    if (chart) {
+        chart.destroy();
+    }
+
+    chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels: ["Maliciosos", "No en lista IOC"],
+            datasets: [{
+                label: "Cantidad",
+                data: [maliciosos, noLista]
+            }]
+        }
+    });
+}
+
+async function clearDashboard() {
+    try {
+        const response = await fetch("/api/clear");
+        const data = await response.json();
+
+        alert(data.mensaje);
+
+        document.getElementById("totalIocs").innerText = "0";
+        document.getElementById("totalMalicious").innerText = "0";
+        document.getElementById("totalVT").innerText = "0";
+        document.getElementById("totalYara").innerText = "0";
+
+        document.getElementById("iocTable").innerHTML = "";
+        document.getElementById("vtTable").innerHTML = "";
+        document.getElementById("yaraTable").innerHTML = "";
+
+        document.getElementById("fileInput").value = "";
+        document.getElementById("fileName").innerText = "Ningún archivo seleccionado";
+
+        if (chart) {
+            chart.destroy();
+            chart = null;
+        }
+
+    } catch (error) {
+        alert("Error al limpiar el dashboard. Revisa que /api/clear exista en dashboard.py.");
+        console.error(error);
+    }
+}
+
+async function uploadFile() {
+    const input = document.getElementById("fileInput");
+
+    if (!input.files.length) {
+        alert("Selecciona un archivo primero.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", input.files[0]);
+
+    const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    alert(data.mensaje);
+    loadReport();
+}
+
+loadReport();
+</script>
+
+</body>
+</html>

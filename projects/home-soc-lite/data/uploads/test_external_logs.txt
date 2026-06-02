@@ -1,0 +1,9 @@
+
+2026-05-14 14:22:01 INFO User login from 192.168.1.15
+2026-05-14 14:23:44 WARN Connection attempt to http://malicious-domain.ru/panel
+2026-05-14 14:24:11 INFO Downloaded file hash: e3b0c44298fc1c149afbf4c8996fb924
+2026-05-14 14:25:32 ALERT PowerShell command detected:
+powershell -EncodedCommand SQBmACgAJABlAG4AdgA6AHUAcwBlAHIAKQA=
+2026-05-14 14:26:00 INFO URL visited: https://secure-login.xyz/auth
+2026-05-14 14:27:50 INFO Process started: cmd.exe /c suspicious.bat
+2026-05-14 14:28:40 INFO External IP connection detected: 8.8.8.8

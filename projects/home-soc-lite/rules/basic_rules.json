@@ -1,0 +1,32 @@
+{
+    "Suspicious_PowerShell_Command": {
+        "severity": "HIGH",
+        "description": "Detecta comandos sospechosos tipo PowerShell",
+        "keywords": [
+            "powershell",
+            "Invoke-WebRequest",
+            "DownloadString",
+            "-EncodedCommand"
+        ]
+    },
+    "Suspicious_URL_Or_Domain": {
+        "severity": "MEDIUM",
+        "description": "Detecta URLs o dominios sospechosos",
+        "keywords": [
+            "http://",
+            "https://",
+            ".xyz",
+            ".ru"
+        ]
+    },
+    "Suspicious_Executable_Indicators": {
+        "severity": "MEDIUM",
+        "description": "Detecta indicadores comunes de archivos ejecutables o scripts",
+        "keywords": [
+            "cmd.exe",
+            ".exe",
+            ".bat",
+            ".vbs"
+        ]
+    }
+}
