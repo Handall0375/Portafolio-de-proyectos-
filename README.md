@@ -72,12 +72,6 @@ python app.py        # or: python main.py
 
 ---
 
-## 📄 Résumé
-
-My CV is included in this repository: [`CV_Handall_Gutierrez_Murillo.pdf`](CV_Handall_Gutierrez_Murillo.pdf)
-
----
-
 ## 🎓 Education & Certifications
 
 - **VLA Academy** — Cybersecurity training program
